@@ -1,0 +1,20 @@
+[workspace]
+authors = ["Hannah Balmer <>"]
+channels = ["conda-forge", "bioconda"]
+name = "Project-2-Electric-organ-RNA-seq-analysis"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+fastqc = ">=0.12.1,<0.13"
+cutadapt = ">=5.2,<6"
+trimmomatic = ">=0.41,<0.42"
+sra-tools = ">=3.4.1,<4"
+samtools = ">=1.24,<2"
+numpy = ">=2.5.2,<3"
+star = ">=2.7.10b,<3"
+matplotlib = ">=3.11.1,<4"
+htseq = ">=2.1.2,<3"
+agat = ">=1.7.0,<2"
