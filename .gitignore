@@ -148,4 +148,6 @@ docs/
 po/*~
 
 # RStudio Connect folder
-rsconnect/
+rsconnect/# pixi environments
+.pixi/*
+!.pixi/config.toml
