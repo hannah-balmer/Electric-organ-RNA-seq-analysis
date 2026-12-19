@@ -49,7 +49,7 @@ This [paper](https://academic.oup.com/bfg/article/19/5-6/339/5837822) was used a
  
 **Environment setup notes:**
 ```bash
-# inside Project-2-Electric-organ-RNA-seq-analysis directory
+# inside Electric-organ-RNA-seq-analysis directory
 pixi init
 pixi add fastqc cutadapt trimmomatic sra-tools samtools numypy star matplotlib htseq agat
 pixi shell
