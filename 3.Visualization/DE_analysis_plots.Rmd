@@ -235,18 +235,9 @@ Campy_rlog = rlog(Campy, blind = FALSE)
 
 - Refer to this [reference for guidance on extracting
   contrasts](https://bioinformatics-core-shared-training.github.io/Bulk_RNAseq_Course_June24/Bulk_RNAseq_Course_Base/additional_scripts_and_materials/DESeq2_results_cheatsheet.pdf)
-- When setting contrasts, identify the baseline variables used in the
-  intercept to help determine proper contrasts
-- Filter DEGs to contain only candidates with a \|log2FoldChange\|\>1
-  and adjusted value \< .05
-- Join DEG data sets for every species, remove any DEG not found in
-  every species, and calculate the average log2FC and average adjusted
-  p-value across all species
-- Visualize your cleaned DEG dataset with a [volcano
-  plot](https://dputhier.github.io/jgb71e-polytech-bioinfo-app/practical/rna-seq_R/rnaseq_diff_Snf2.html).
-  - Use the average log2FC and adjusted p-values for plotting
-  - Make sure your plot indicates the meaning of negative and positive
-    logfold changes
+- When setting contrasts, identify the baseline variables used in the intercept to help determine proper contrasts
+- Filter DEGs to contain only candidates with a \|log2FoldChange\|\>1 and adjusted value \< .05
+- Remove any DEG not found in every species, and calculate the average log2FC and average adjusted p-value across all species
 
 ```{r}
 ## Generation of result tables

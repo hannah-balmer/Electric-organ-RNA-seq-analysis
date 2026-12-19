@@ -35,7 +35,7 @@ This [paper](https://academic.oup.com/bfg/article/19/5-6/339/5837822) was used a
 | OS | Windows 11 |
 | Compute resource | Talapas HPCC |
 | Package manager | Pixi |
-| Environment file location | Project-2-Electric-organ-RNA-seq-analysis/pixi.toml |
+| Environment file location | Electric-organ-RNA-seq-analysis/pixi.toml |
 | fastqc Version | 0.12.1 |
 | cutadapt Version | 5.2 |
 | trimmomatic Version | 0.41 |
@@ -51,7 +51,7 @@ This [paper](https://academic.oup.com/bfg/article/19/5-6/339/5837822) was used a
 ```bash
 # inside Project-2-Electric-organ-RNA-seq-analysis directory
 pixi init
-pixi add fastqc cutadapt trimmomatic sra-tools samtools numypy star matplotlib htseq
+pixi add fastqc cutadapt trimmomatic sra-tools samtools numypy star matplotlib htseq agat
 pixi shell
 ```
  
@@ -67,9 +67,9 @@ _Note: There are many other SRR files associated with this dataset, however each
  
 **Results / Output:**
 
-All sra toolkit fastq file outputs and fastqc zipped output data stored in srr_data/ except for 4 output html files which are stored in Data_Import_and_QC/
+All sra toolkit fastq file outputs and fastqc zipped output data stored in srr_data/ except for 4 output html files which are stored in 1.Data_Import_and_QC/
 
-bash script for importing SRR files and fastqc analysis: [Data_Import_and_QC/srr_fetch_and_qc.sh](./Data_Import_and_QC/srr_fetch_and_qc.sh)
+bash script for importing SRR files and fastqc analysis: [1.Data_Import_and_QC/srr_fetch_and_qc.sh](./1.Data_Import_and_QC/srr_fetch_and_qc.sh)
 
 **Summary**:
 Overall, both the forward and reverse reads between my two SRR datasets are very similar based on the analyses performed by FastQC.
@@ -93,7 +93,7 @@ Of note, all the files except SRR25630296_2.fastq were flagged for per tile sequ
  
 **Results / Output:**
 
-[bash script with cutadapt and trimmomatic code](./Data_Import_and_QC/read_trimming.sh)
+[bash script with cutadapt and trimmomatic code](./1.Data_Import_and_QC/read_trimming.sh)
 
 ```bash
 # sanity check of the adapter sequences in the files prior to trimming
@@ -151,11 +151,11 @@ Bash pipeline to obtain read length distribution counts:
 zcat {SRR*_trimmed.paired.fq.gz} | sed -n "2~4p" | awk '{print length($0)}' | sort -n | uniq -c > srr_data/SRR*_trimmed.counts
 ```
 
-[Plotting of read length distribution script](./Data_Import_and_QC/SRR_len_dist_plots.R)
+[Plotting of read length distribution script](./1.Data_Import_and_QC/SRR_len_dist_plots.R)
 
-![Read distribution of SRR25630296](./Data_Import_and_QC/SRR25630296_trimmed_seq_len_dist.png)
+![Read distribution of SRR25630296](./1.Data_Import_and_QC/SRR25630296_trimmed_seq_len_dist.png)
 
-![Read distribution of SRR25630382](./Data_Import_and_QC/SRR25630382_trimmed_seq_len_dist.png)
+![Read distribution of SRR25630382](./1.Data_Import_and_QC/SRR25630382_trimmed_seq_len_dist.png)
 
 #### Summary stats:
 
@@ -186,15 +186,15 @@ zcat {SRR*_trimmed.paired.fq.gz} | sed -n "2~4p" | awk '{print length($0)}' | so
 #### Steps 1-4:
 Downloaded the publicly available *Campylomormyrus compressirostris* genome fasta and gff file from [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.c59zw3rcj)
 
-bash script with gff file conversion and star database creation and alignment: [Alignment_and_Counts/star_run.sh](./Alignment_and_Counts/star_run.sh)
+bash script with gff file conversion and star database creation and alignment: [2.Alignment_and_Counts/star_run.sh](./2.Alignment_and_Counts/star_run.sh)
 
-- gtf file: Alignment_and_Counts/campylomormyrus.gtf
-- STAR database: Alignment_and_Counts/camp_db/
+- gtf file: 2.Alignment_and_Counts/campylomormyrus.gtf
+- STAR database: 2.Alignment_and_Counts/camp_db/
 - SAM file outputs: 
-    - Alignment_and_Counts/SRR25630296_alignment/SRR25630296.aligned.samAligned.out.sam
-    - Alignment_and_Counts/SRR25630382_alignment/SRR25630382.aligned.samAligned.out.sam
+    - 2.Alignment_and_Counts/SRR25630296_alignment/SRR25630296.aligned.samAligned.out.sam
+    - 2.Alignment_and_Counts/SRR25630382_alignment/SRR25630382.aligned.samAligned.out.sam
 
-Python script for SAM file mapping counts: [Alignment_and_Counts/SAM.parse.py](./Alignment_and_Counts/SAM.parse.py)
+Python script for SAM file mapping counts: [2.Alignment_and_Counts/SAM.parse.py](./2.Alignment_and_Counts/SAM.parse.py)
 
 ```bash
 # Counting of mapped and unmapped reads from alignment sam files
@@ -209,13 +209,13 @@ Mapped reads: 13152004
 
 #### Steps 5-6:
 
-htseq run script for SRR25630296 forward strand: [htseq_296_for.sh](./Alignment_and_Counts/htseq_296_for.sh)
+htseq run script for SRR25630296 forward strand: [htseq_296_for.sh](./2.Alignment_and_Counts/htseq_296_for.sh)
 
-htseq run script for SRR25630296 reverse strand: [htseq_296_rev.sh](./Alignment_and_Counts/htseq_296_rev.sh)
+htseq run script for SRR25630296 reverse strand: [htseq_296_rev.sh](./2.Alignment_and_Counts/htseq_296_rev.sh)
 
-htseq run script for SRR25630382 forward strand: [htseq_382_for.sh](./Alignment_and_Counts/htseq_382_for.sh)
+htseq run script for SRR25630382 forward strand: [htseq_382_for.sh](./2.Alignment_and_Counts/htseq_382_for.sh)
 
-htseq run script for SRR25630382 reverse strand: [htseq_382_rev.sh](./Alignment_and_Counts/htseq_382_rev.sh)
+htseq run script for SRR25630382 reverse strand: [htseq_382_rev.sh](./2.Alignment_and_Counts/htseq_382_rev.sh)
 
 htseq output files:
 - SRR25630296 forward strand: SRR25630296.str.stv
@@ -298,11 +298,11 @@ Visualize differential gene expression
  
 **Commands / scripts run:**
 
-Collective htseq output files: [Alignment_and_Counts/counts_tar/](./Alignment_and_Counts/counts_tar/)
+Collective htseq output files: [2.Alignment_and_Counts/counts_tar/](./2.Alignment_and_Counts/counts_tar/)
 
-Metadata file: [Project2_RNAseq_metadata_campy.csv](./Project2_RNAseq_metadata_campy.csv)
+Metadata file: [RNAseq_metadata_campy.csv](./metadata/RNAseq_metadata_campy.csv)
 
-R Script: [Project2_parts4_5.Rmd](./Visualization/Project2_parts4_5.Rmd)
+R Script: [3.Visualization/DE_analysis_plots.Rmd](./3.Visualization/DE_analysis_plots.Rmd)
  
 **Results / Output:**
 
@@ -318,36 +318,36 @@ SM: skeletal muscle
 **Heatmaps and Dendrograms:** 
 
 Euclidean Heatmap:
-![Euclidean heatmap](./Visualization/Euclidean_heatmap_rlog_transformed.png)
+![Euclidean heatmap](./3.Visualization/Euclidean_heatmap_rlog_transformed.png)
 
 Poisson heatmap:
-![Poisson heatmap](./Visualization/Poisson_heatmap_not_transformed.png)
+![Poisson heatmap](./3.Visualization/Poisson_heatmap_not_transformed.png)
 
 The plots both show that the EO and SM tissues are clustering together with the exception of one sample (Cco-SM) that is clustering with the EO samples in both plots (not pictured). Of note, the Poisson plot displays more noise than the Euclidean plot.
 
 **Dimensionality Reduction and Clustering:**
 
 PCA:
-![PCA](./Visualization/PCA.png)
+![PCA](./3.Visualization/PCA.png)
 
 Generalized PCA:
-![Generalized PCA](./Visualization/Generalized_PCA.png)
+![Generalized PCA](./3.Visualization/Generalized_PCA.png)
 
-Multideimensional Scaling:
-![MDS plot](./Visualization/MDS.png)
+Multidimensional Scaling:
+![MDS plot](./3.Visualization/MDS.png)
 
 All of the above approaches cluster very clearly between tissue types with the exception of the deviant skeletal muscle sample. However, they don't all differ between species equally. The MDS plot (which is the plot the researchers ended up putting in their paper) provides the clearest clustering between species followed by the PCA which mildly follows a similar clustering pattern and then the generalized PCA doesn't visualize any clustering between species. The regular PCA assumes your data follows a normal distribution while the generalized PCA does not assume this whereas the MDS approach specifically is designed for examining a distance matrix to compute pair-wise distances. The distance matrix we calculated for the heatmaps above is perfect for an MDS plot.
 
 **Fold Change and Visualization:**
 
 Volcano plot:
-![Volcano plot](./Visualization/Volcano.png)
+![Volcano plot](./3.Visualization/Volcano.png)
 
 | Transcript with highest average fold change across all species| fold change |
 |---|---|
 |snap_masked-ptg001143l-processed-gene-2.56-mRNA-1|7.473518|
 
-![Counts of transcript](./Visualization/snap_masked_transcript_counts.png)
+![Counts of transcript](./3.Visualization/snap_masked_transcript_counts.png)
 ---
 <br>
 

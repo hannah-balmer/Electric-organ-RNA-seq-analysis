@@ -30,7 +30,8 @@ SRR=/projects/bgmp/hbalmer/bioinfo/Bi623/Project-2-Electric-organ-RNA-seq-analys
  --runMode alignReads \
  --outFilterMultimapNmax 3 \
  --outSAMunmapped Within KeepPairs \
- --alignIntronMax 1000000 --alignMatesGapMax 1000000 \
+ --alignIntronMax 1000000 \
+ --alignMatesGapMax 1000000 \
  --readFilesCommand zcat \
  --readFilesIn $SRR/SRR25630296_1_trimmed.paired.fq.gz $SRR/SRR25630296_2_trimmed.paired.fq.gz \
  --genomeDir $CAMP \
@@ -42,7 +43,8 @@ SRR=/projects/bgmp/hbalmer/bioinfo/Bi623/Project-2-Electric-organ-RNA-seq-analys
  --runMode alignReads \
  --outFilterMultimapNmax 3 \
  --outSAMunmapped Within KeepPairs \
- --alignIntronMax 1000000 --alignMatesGapMax 1000000 \
+ --alignIntronMax 1000000 \
+ --alignMatesGapMax 1000000 \
  --readFilesCommand zcat \
  --readFilesIn $SRR/SRR25630382_1_trimmed.paired.fq.gz $SRR/SRR25630382_2_trimmed.paired.fq.gz \
  --genomeDir $CAMP \
